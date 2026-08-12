@@ -1,14 +1,15 @@
-import { useState } from "react";
+import Header from "./components/header/header/header";
+import MainLayout from "./components/mainLayout/mainLayout/mainLayout";
+import Footer from "./components/footer/footer";
 import "./App.css";
 
-import { clearWeather, getWeather } from "./store/slices/weatherSlice";
-import { useDispatch } from "react-redux";
-import Buttons from "./components/mainLayout/buttons";
 function App() {
   return (
-    <>
-      <Buttons />
-    </>
+    <div className="app">
+      <Header />
+      <MainLayout />
+      <Footer />
+    </div>
   );
 }
 
