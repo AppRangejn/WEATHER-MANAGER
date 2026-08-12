@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./Buttons.css";
 
-import { clearWeather, getWeather } from "../../store/slices/weatherSlice";
+import { clearWeather, getWeather } from "../../../store/slices/weatherSlice";
 import { useDispatch } from "react-redux";
 
 function Buttons() {
