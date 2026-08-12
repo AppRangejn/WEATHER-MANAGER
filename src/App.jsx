@@ -5,7 +5,12 @@ import "./App.css";
 function App() {
   const [count, setCount] = useState(0);
 
-  return <></>;
+  return (
+    <>
+      <input name="input" type="text" />
+      <button>Search</button>
+    </>
+  );
 }
 
 export default App;
