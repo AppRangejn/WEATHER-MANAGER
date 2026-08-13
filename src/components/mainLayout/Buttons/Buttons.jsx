@@ -1,26 +1,52 @@
 import { useState } from "react";
 import "./Buttons.css";
 
-import { clearWeather, getWeather } from "../../../store/slices/weatherSlice";
-import { useDispatch } from "react-redux";
+import {
+  getWeather,
+  getFiveDayWeather,
+} from "../../../store/slices/weatherSlice";
+import { useDispatch, useSelector } from "react-redux";
 
 function Buttons() {
   const [cityName, setCityName] = useState("");
+  const [begin, setBegin] = useState(null);
+  const [end, setEnd] = useState(null);
+
+  const weather = useSelector((state) => state.weatherInfo.weather);
 
   const dispatch = useDispatch();
 
-  function onInputChange(event) {
-    const { value } = event.target;
+  function onInputChange(e) {
+    const { value } = e.target;
     setCityName(value);
+  }
+
+  function onBeginChange(e) {
+    const { value } = e.target;
+    setBegin(value);
+  }
+  function onEndChange(e) {
+    const { value } = e.target;
+    setEnd(value);
   }
 
   function onClick() {
     dispatch(getWeather(cityName));
+    console.log(weather);
   }
+
+  function onFiveDayClick() {
+    dispatch(getFiveDayWeather(cityName));
+  }
+  function onRadClick() {}
   return (
     <>
       <input name="input" type="text" onChange={onInputChange} />
-      <button onClick={onClick}>Search</button>
+      <button onClick={onClick}>Погода на сьогодні</button>
+      <button onClick={onFiveDayClick}>Погода на 5 днів</button>
+      <button onClick={onRadClick}>Погода у діапазоні</button>
+      <input name="input" type="number" onChange={onBeginChange} />
+      <input name="input" type="number" onChange={onEndChange} />
     </>
   );
 }

@@ -1,5 +1,9 @@
 export const WEATHER_API_URL = new URL(
-  "https://api.openweathermap.org/data/3.0/onecall",
+  "https://api.openweathermap.org/data/2.5/weather",
+);
+
+export const WEATHER_5_DAY_API_URL = new URL(
+  "https://api.openweathermap.org/data/2.5/forecast",
 );
 
 export const WEATHER = "weather";
