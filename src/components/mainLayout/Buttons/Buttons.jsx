@@ -4,22 +4,27 @@ import {
   getWeatherForToday,
   getWeatherforFiveDays,
 } from "../../../store/slices/weatherSlice";
+import { useState } from "react";
 
 export const WeatherButtons = () => {
   const dispatch = useDispatch();
 
-  const handleGetWeather = async (city) => {
-    try {
-      await dispatch(getWeatherForToday(city)).unwrap();
-      await dispatch(getWeatherforFiveDays(city)).unwrap();
-    } catch (error) {
-      console.error("Помилка отримання погоди:", error);
-    }
+  const [city, setCity] = useState("");
+
+  const handleGetWeather = (city) => {
+    dispatch(getWeatherForToday(city));
+    dispatch(getWeatherforFiveDays(city));
   };
+
+  function onInputChange(e) {
+    const { value } = e.target;
+    setCity(value);
+  }
 
   return (
     <div className="buttons-container">
-      <button onClick={() => handleGetWeather("New York")}>Zaporizhzhia</button>
+      <input type="text" onChange={onInputChange} />
+      <button onClick={handleGetWeather(city)}>Submit</button>
     </div>
   );
 };
