@@ -84,6 +84,7 @@ function ChartsPanel() {
   return (
     <div className="charts-panel">
       <canvas ref={chartRef}></canvas>
+
     </div>
   );
 }

@@ -1,4 +1,15 @@
-export const WEATHER_API = "https://api.openweathermap.org/data/2.5/";
+export const WEATHER_API_URL = new URL(
+  "https://api.openweathermap.org/data/2.5/weather",
+);
 
-export const API_KEY = "d52823f39676c18cd7db81022e4026b0";
+export const WEATHER_5_DAY_API_URL = new URL(
+  "https://api.openweathermap.org/data/2.5/forecast",
+);
 
+export const WEATHER = "weather";
+
+export const API_KEY = "b311303329395ed155c66cd18756213e";
+
+export const GEOCODING_API_URL = new URL(
+  "https://api.openweathermap.org/geo/1.0/direct",
+);
