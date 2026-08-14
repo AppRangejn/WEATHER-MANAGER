@@ -8,10 +8,12 @@ import { useState } from "react";
 
 export const WeatherButtons = () => {
   const dispatch = useDispatch();
-
   const [city, setCity] = useState("");
 
-  const handleGetWeather = (city) => {
+  const handleGetWeather = (e) => {
+    e.preventDefault();
+
+    if (!city.trim()) return;
     dispatch(getWeatherForToday(city));
     dispatch(getWeatherforFiveDays(city));
   };
@@ -22,10 +24,10 @@ export const WeatherButtons = () => {
   }
 
   return (
-    <div className="buttons-container">
-      <input type="text" onChange={onInputChange} />
-      <button onClick={handleGetWeather(city)}>Submit</button>
-    </div>
+    <form className="buttons-container" onSubmit={handleGetWeather}>
+      <input type="text" value={city} onChange={onInputChange} />
+      <button type="submit">Пошук</button>
+    </form>
   );
 };
 export default WeatherButtons;
