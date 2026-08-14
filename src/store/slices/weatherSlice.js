@@ -8,6 +8,8 @@ import {
 
 const initialState = {
   weatherData: null,
+  forecastData: null,
+  chartMode: "forecast",
   loading: false,
   error: null,
 };
@@ -65,7 +67,7 @@ const weatherSlice = createSlice({
     builder.addCase(getWeatherForToday.pending, setLoading);
 
     builder.addCase(getWeatherforFiveDays.fulfilled, (state, { payload }) => {
-      state.weatherData = payload;
+      state.forecastData = payload;
       state.loading = false;
       state.error = null;
     });
