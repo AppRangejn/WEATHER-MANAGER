@@ -25,6 +25,21 @@ export const getWeatherForToday = createAsyncThunk(
     }
   },
 );
+
+export const getWeatherforFiveDays = createAsyncThunk(
+  "weather/getWeatherforFiveDays",
+  async function (city, { rejectWithValue }) {
+    try {
+      const response = await axios.get(
+        `${WEATHER_5_DAY_API_URL}?q=${city}&appid=${API_KEY}&units=metric`,
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.message);
+    }
+  },
+);
+
 const setError = (state, action) => {
   state.error = action.payload;
   state.loading = false;
@@ -48,6 +63,14 @@ const weatherSlice = createSlice({
     });
     builder.addCase(getWeatherForToday.rejected, setError);
     builder.addCase(getWeatherForToday.pending, setLoading);
+
+    builder.addCase(getWeatherforFiveDays.fulfilled, (state, { payload }) => {
+      state.weatherData = payload;
+      state.loading = false;
+      state.error = null;
+    });
+    builder.addCase(getWeatherforFiveDays.rejected, setError);
+    builder.addCase(getWeatherforFiveDays.pending, setLoading);
   },
 });
 

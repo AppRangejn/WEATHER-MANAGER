@@ -1,7 +1,11 @@
 import "./Buttons.css";
 //import { useEffect } from "react";
-import { useDispatch, /*useSelector*/ } from "react-redux";
-import { getWeatherForToday } from "../../../store/slices/weatherSlice";
+import { useDispatch /*useSelector*/ } from "react-redux";
+import {
+  getWeatherForToday,
+  getWeatherforFiveDays,
+} from "../../../store/slices/weatherSlice";
+import { sortTemperatureForFiveDays } from "../../../sort/sortWeather";
 
 export const WeatherButtons = () => {
   const dispatch = useDispatch();
@@ -24,10 +28,24 @@ export const WeatherButtons = () => {
     }
   };
 
+  const handleGetForecast = async (city) => {
+    try {
+      const data = await dispatch(getWeatherforFiveDays(city)).unwrap();
+      const temperatures = sortTemperatureForFiveDays(data.list);
+
+      console.log("Температура на 5 днів:", temperatures);
+    } catch (error) {
+      console.error("Помилка отримання прогнозу:", error);
+    }
+  };
+
   return (
     <div className="buttons-container">
       <button onClick={() => handleGetWeather("Zaporizhzhia")}>
         Zaporizhzhia
+      </button>
+      <button onClick={() => handleGetForecast("Zaporizhzhia")}>
+        Zaporizhzhia for 5 days
       </button>
     </div>
   );
