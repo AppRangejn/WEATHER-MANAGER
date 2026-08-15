@@ -8,7 +8,6 @@ import { useState } from "react";
 
 export const WeatherButtons = () => {
   const dispatch = useDispatch();
-
   const [city, setCity] = useState("");
 
   const handleGetWeather = () => {
