@@ -1,9 +1,9 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
 import {
   WEATHER_API_URL,
   WEATHER_5_DAY_API_URL,
   API_KEY,
+  WEATHER,
 } from "../../constants/constants";
 
 const initialState = {
@@ -15,13 +15,21 @@ const initialState = {
 };
 
 export const getWeatherForToday = createAsyncThunk(
-  "weather/getWeatherForToday",
+  `${WEATHER}/getWeatherForToday`,
   async function (city, { rejectWithValue }) {
     try {
-      const response = await axios.get(
-        `${WEATHER_API_URL}?q=${city}&appid=${API_KEY}&units=metric`,
-      );
-      return response.data;
+      const weatherUrl = new URL(WEATHER_API_URL);
+      weatherUrl.searchParams.set("q", city);
+      weatherUrl.searchParams.set("units", "metric");
+      weatherUrl.searchParams.set("lang", "ua");
+      weatherUrl.searchParams.set("appid", API_KEY);
+
+      const response = await fetch(weatherUrl);
+      if (!response.ok) {
+        throw new Error(`Помилка отримання погоди. Статус: ${response.status}`);
+      }
+      const data = await response.json();
+      return data;
     } catch (error) {
       return rejectWithValue(error.message);
     }
@@ -29,13 +37,22 @@ export const getWeatherForToday = createAsyncThunk(
 );
 
 export const getWeatherforFiveDays = createAsyncThunk(
-  "weather/getWeatherforFiveDays",
+  `${WEATHER}/getWeatherforFiveDays`,
   async function (city, { rejectWithValue }) {
     try {
-      const response = await axios.get(
-        `${WEATHER_5_DAY_API_URL}?q=${city}&appid=${API_KEY}&units=metric`,
-      );
-      return response.data;
+      const weatherUrl = new URL(WEATHER_5_DAY_API_URL);
+      weatherUrl.searchParams.set("q", city);
+      weatherUrl.searchParams.set("units", "metric");
+      weatherUrl.searchParams.set("lang", "ua");
+      weatherUrl.searchParams.set("appid", API_KEY);
+
+      const response = await fetch(weatherUrl);
+      if (!response.ok) {
+        throw new Error(`Помилка отримання погоди. Статус: ${response.status}`);
+      }
+
+      const data = await response.json();
+      return data;
     } catch (error) {
       return rejectWithValue(error.message);
     }
@@ -53,7 +70,7 @@ const setLoading = (state) => {
 };
 
 const weatherSlice = createSlice({
-  name: "weather",
+  name: `${WEATHER}`,
   initialState,
   reducers: {},
 

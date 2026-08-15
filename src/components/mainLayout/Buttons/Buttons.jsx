@@ -11,7 +11,8 @@ export const WeatherButtons = () => {
 
   const [city, setCity] = useState("");
 
-  const handleGetWeather = (city) => {
+  const handleGetWeather = () => {
+    if (!city.trim()) return;
     dispatch(getWeatherForToday(city));
     dispatch(getWeatherforFiveDays(city));
   };
@@ -24,7 +25,7 @@ export const WeatherButtons = () => {
   return (
     <div className="buttons-container">
       <input type="text" onChange={onInputChange} />
-      <button onClick={handleGetWeather(city)}>Submit</button>
+      <button onClick={handleGetWeather}>Submit</button>
     </div>
   );
 };
